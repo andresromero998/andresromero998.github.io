@@ -1,523 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Andrés Romero — Portfolio</title>
-  <meta name="description" content="Andrés Romero — Economist | Political Economy | Causal Inference | Public Policy Evaluation" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Flag Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7/css/flag-icons.min.css">
-
-  <style>
-    :root{
-      --bg:#0b0c10; --panel:#111218; --text:#e6e8ef; --muted:#b7bcd1;
-      --accent:#7dd3fc; --accent-2:#a78bfa; --ring:rgba(125,211,252,.45);
-      --card:#0f1117; --shadow:0 10px 25px rgba(0,0,0,.35); --radius:16px;
-    }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#f7f8fb; --panel:#ffffff; --text:#0b0c10; --muted:#525b76; --card:#ffffff; --shadow:0 10px 25px rgba(0,0,0,.08); }
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{font-family:Inter,system-ui; color:var(--text); background:var(--bg); line-height:1.6;}
-
-    .container{max-width:1000px;margin:0 auto;padding:28px 18px}
-
-    header{position:sticky;top:0;backdrop-filter:saturate(160%) blur(8px);
-      background:color-mix(in oklab,var(--bg) 70%,transparent);
-      border-bottom:1px solid rgba(255,255,255,.06); z-index:50}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
-    .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 6px rgba(125,211,252,.15)}
-    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600}
-    nav a:hover{color:var(--text)}
-
-    .hero{display:grid;grid-template-columns:0.9fr 1.1fr;gap:28px;align-items:center;padding:48px 0}
-    .hero h1{font-family:"Playfair Display",serif;font-size:clamp(32px,4.5vw,56px);line-height:1.05;margin:0}
-    .hero p{font-size:clamp(14px,1.5vw,18px);color:var(--muted);margin:16px 0 24px}
-    .cta{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;transition:.2s}
-    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0c10;box-shadow:0 8px 20px var(--ring)}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--text)}
-
-    .headshot{justify-self:start}
-    .headshot img{width:100%;border-radius:var(--radius)}
-
-    section{padding:32px 0}
-    h2{font-size:clamp(22px,2.5vw,30px);margin:0 0 18px;font-weight:800}
-
-    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-    .card{grid-column:span 12;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-    .grid-4{grid-column:span 4}
-    .grid-6{grid-column:span 6}
-    .grid-8{grid-column:span 8}
-    .grid-12{grid-column:span 12}
-
-    @media(max-width:860px){
-      .hero{grid-template-columns:1fr}
-      .grid-4,.grid-6,.grid-8,.grid-12{grid-column:span 12}
-    }
-
-    .list-clean{list-style:none;padding-left:0;margin:0}
-    .list-clean li{margin:10px 0;color:var(--muted)}
-    .tag{display:inline-block;border:1px solid rgba(255,255,255,.15);padding:4px 10px;border-radius:999px;font-size:.85rem;margin-right:6px;color:var(--text)}
-    .footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08);margin-top:28px;color:var(--muted);font-size:14px}
-    a.inline{color:#a7c7ff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.25)}
-    a.inline:hover{opacity:.9}
-    .section-kicker{font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
-
-    /* ---- FOTO PERFIL (circular) ---- */
-    .profile-pic{
-      width:75px; aspect-ratio:1/1; border-radius:50%;
-      object-fit:cover; border:3px solid rgba(255,255,255,.15); display:block;
-    }
-    @media (max-width:600px){ .profile-pic{width:60px;} }
-
-    /* ---- RESEARCH subsections ---- */
-    .research-sub{ margin-bottom:32px; }
-    .research-sub-title{
-      font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
-      color:var(--accent); font-weight:700; margin:0 0 12px;
-      padding-bottom:6px; border-bottom:1px solid rgba(125,211,252,.2);
-    }
-    .research-cols{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    @media(max-width:700px){ .research-cols{ grid-template-columns:1fr; } }
-
-    /* ---- WORK as timeline list ---- */
-    .work-list{ list-style:none; padding:0; margin:0; }
-    .work-item{
-      display:grid; grid-template-columns:140px 1fr; gap:16px 24px;
-      padding:18px 0; border-bottom:1px solid rgba(255,255,255,.06);
-    }
-    .work-item:last-child{ border-bottom:none; }
-    .work-date{ font-size:.8rem; color:var(--muted); padding-top:3px; text-align:right; }
-    .work-body strong{ color:var(--text); }
-    .work-body .work-org{ color:var(--accent); font-size:.85rem; margin:2px 0 6px; }
-    .work-body p{ color:var(--muted); font-size:.88rem; margin:4px 0; }
-    .work-body .work-tags{ margin-top:8px; }
-    @media(max-width:600px){
-      .work-item{ grid-template-columns:1fr; gap:4px; }
-      .work-date{ text-align:left; }
-    }
-
-    /* ---- R CODING SECTION ---- */
-    .rcode-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-    @media(max-width:700px){ .rcode-grid{ grid-template-columns:1fr; } }
-
-    .rcode-card{
-      background:var(--card); border:1px solid rgba(255,255,255,.08);
-      border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
-    }
-    .rcode-header{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:12px 16px; background:rgba(255,255,255,.04);
-      border-bottom:1px solid rgba(255,255,255,.07);
-    }
-    .rcode-title{ font-weight:700; font-size:.9rem; }
-    .rcode-badge{
-      font-size:.72rem; padding:3px 9px; border-radius:999px; font-weight:600;
-      letter-spacing:.04em;
-    }
-    .badge-viz{ background:rgba(125,211,252,.15); color:var(--accent); }
-    .badge-econ{ background:rgba(167,139,250,.15); color:var(--accent-2); }
-
-    .rcode-desc{ padding:10px 16px 0; font-size:.83rem; color:var(--muted); }
-
-    /* Code block */
-    pre.rcode{
-      margin:0; padding:16px; overflow-x:auto;
-      font-family:'JetBrains Mono','Fira Code','Cascadia Code',monospace;
-      font-size:.78rem; line-height:1.65; background:transparent;
-    }
-    /* Syntax tokens */
-    .tk-kw  { color:#f97583; }
-    .tk-fn  { color:#79b8ff; }
-    .tk-str { color:#9ecbff; }
-    .tk-num { color:#f8c555; }
-    .tk-cmt { color:#6a737d; font-style:italic; }
-    .tk-op  { color:#e1e4e8; }
-    .tk-var { color:#e6e8ef; }
-    .tk-pkg { color:#b392f0; }
-
-    /* ---- ACCORDION ---- */
-    .accordion{ border:1px solid rgba(255,255,255,.08); border-radius:var(--radius);
-      margin-bottom:14px; overflow:hidden; }
-    .accordion-btn{
-      width:100%; background:rgba(255,255,255,.04); border:none; cursor:pointer;
-      padding:13px 18px; display:flex; align-items:center; justify-content:space-between;
-      color:var(--text); font-family:inherit; font-size:.88rem; font-weight:700;
-      text-align:left; gap:12px;
-    }
-    .accordion-btn:hover{ background:rgba(255,255,255,.07); }
-    .accordion-label{ display:flex; align-items:center; gap:10px; }
-    .accordion-arrow{ font-size:.75rem; color:var(--muted); transition:transform .25s; }
-    .accordion-btn[aria-expanded="true"] .accordion-arrow{ transform:rotate(180deg); }
-    .accordion-body{ display:none; padding:18px; }
-    .accordion-body.open{ display:block; }
-    .badge-data{ background:rgba(110,231,183,.15); color:#6ee7b7; }
-    .badge-ols { background:rgba(253,186,116,.15); color:#fbbf24; }
-    .badge-rdd { background:rgba(249,115,22,.15);  color:#fb923c; }
-    .badge-text{ background:rgba(167,139,250,.15); color:var(--accent-2); }
-    .badge-ddd { background:rgba(244,114,182,.15); color:#f472b6; }
-
-    /* ---- INTL PROJECTS org badge ---- */
-    .org-badge{
-      display:inline-block; font-size:.72rem; font-weight:700; padding:3px 10px;
-      border-radius:999px; background:rgba(125,211,252,.08);
-      border:1px solid rgba(125,211,252,.2); color:var(--accent);
-      white-space:nowrap;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R Coding — Andrés Romero</title>
+<meta name="description" content="Andrés Romero — Economist | Political Economy | Causal Inference | Public Policy Evaluation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400..700;1,400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7/css/flag-icons.min.css">
+<style>
+:root{--ink:#14213d;--muted:#536078;--blue:#1d4699;--red:#c5303a;--wash:#eef3fa;--line:#d5deeb;
+ --serif:"STIX Two Text",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+p{margin:0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:6px 28px;min-height:62px;flex-wrap:wrap}
+.brand{font:600 20px var(--serif);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:26px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0}
+nav a:hover,nav a[aria-current]{color:var(--blue);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 260px;gap:64px;align-items:start;padding-top:68px;padding-bottom:52px}
+h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.025em;line-height:1;margin-bottom:26px}
+.hero p{max-width:66ch;color:var(--muted);margin-bottom:14px}
+.hero p:first-of-type{font:400 20px/1.5 var(--serif);color:var(--ink)}
+.portrait{width:260px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:26px}
+.btn{font-weight:600;padding:10px 0}
+.btn-primary{background:var(--blue);color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px}
+.btn-primary:hover{background:var(--ink)}
+.path{background:var(--wash);padding:30px 0 22px}
+.path svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+section{padding:60px 0 0}
+h2{font-size:34px;letter-spacing:-.015em;margin-bottom:22px}
+#interests{padding-top:44px}
+#interests h2{font-size:22px;margin:0}
+#interests .wrap,.split{display:grid;grid-template-columns:220px 1fr;gap:12px 40px}
+#interests p{font:400 19px/1.5 var(--serif)}
+.research-sub+.research-sub{margin-top:44px}
+.research-sub-title{font:600 16px var(--sans);color:var(--red);margin-bottom:4px}
+.paper{display:grid;grid-template-rows:auto 1fr;grid-template-columns:1fr 190px;gap:4px 48px;padding:20px 0;border-bottom:1px solid var(--line)}
+.paper h4{font-size:21px;max-width:34em}
+.paper.lead h4{font-size:27px;letter-spacing:-.01em}
+.paper.lead{padding:26px 0}
+.paper p{grid-column:1;color:var(--muted);max-width:70ch}
+.paper .links{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:500}
+.work-list{list-style:none;margin:0;padding:0}
+.work-item{display:grid;grid-template-columns:180px 1fr;gap:4px 40px;padding:18px 0}
+.work-date{color:var(--muted);font-size:15px;padding-top:2px}
+.org-badge{font-weight:600;color:var(--blue)}
+.work-body h3,.edu h3{font-size:21px}
+.work-org{font-weight:500;font-size:15px;margin:3px 0 6px}
+.work-body p{color:var(--muted);max-width:72ch}
+.work-tags,.tags{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px;font-size:15px;font-weight:500;color:var(--blue)}
+.note{color:var(--muted);max-width:72ch;margin-bottom:10px}
+.edu{padding:14px 0}
+.edu ul{list-style:none;margin:4px 0 0;padding:0;color:var(--muted);max-width:76ch}
+.list-clean{list-style:none;margin:0;padding:0}
+.list-clean li{margin-bottom:10px;max-width:80ch}
+#techstack .tags{margin:0;font-size:16px;color:var(--ink);flex-direction:column;gap:6px}
+.contact{background:var(--wash);margin-top:72px;padding:56px 0 60px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 64px}
+.contact h2{font-size:28px}.contact p{margin-bottom:10px;overflow-wrap:anywhere}
+footer{padding:22px 0;color:var(--muted);font-size:14px}
+/* R code page */
+.rpage{padding-top:56px;padding-bottom:72px}.rpage h1{font-size:52px;margin-bottom:16px}.rpage .note{margin-bottom:28px}
+.accordion{border-top:1px solid var(--line)}.accordion:last-child{border-bottom:1px solid var(--line)}
+.accordion-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 0;color:var(--ink);font:600 20px/1.3 var(--serif);text-align:left;cursor:pointer}
+.accordion-btn:hover{color:var(--blue)}
+.accordion-label{display:grid;grid-template-columns:70px 1fr;align-items:baseline}
+.accordion-label .rcode-badge{font:600 15px var(--sans);color:var(--red)}
+.accordion-arrow{font-size:12px;transition:transform .2s}
+[aria-expanded=true] .accordion-arrow{transform:rotate(180deg)}
+.accordion-body{display:none;padding:0 0 26px}.accordion-body.open{display:block}
+.rcode-grid{display:grid;gap:22px}.rcode-card{min-width:0}
+.rcode-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:6px;font-weight:600}
+.rcode-header .rcode-badge{font-weight:400;color:var(--muted)}
+.rcode-desc{color:var(--muted);margin-bottom:6px}
+pre.rcode{margin:0;padding:18px 20px;overflow-x:auto;background:var(--wash);border-radius:4px;font:14px/1.6 ui-monospace,Consolas,Menlo,monospace}
+.tk-kw{color:#a3212c}.tk-fn{color:#1d4699}.tk-str{color:#1c6546}.tk-num{color:#8a4b00}.tk-cmt{color:#5b667a;font-style:italic}.tk-pkg{color:#6b3fa0}
+@media(max-width:760px){
+ .wrap{padding:0 20px}html{scroll-padding-top:104px}
+ .nav{padding-top:10px;padding-bottom:6px}nav{width:100%;justify-content:space-between;gap:10px}nav a{font-size:14px}
+ .hero{display:flex;flex-direction:column-reverse;gap:24px;padding-top:30px;padding-bottom:36px}.portrait{width:132px}
+ .path{display:none}#interests{background:var(--wash);padding:26px 0}
+ #interests .wrap,.split,.paper,.work-item,.contact .wrap{grid-template-columns:1fr}
+ .paper{grid-template-rows:none}.paper .links{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;gap:4px 20px;margin-top:6px}
+ .paper.lead h4{font-size:23px}h2{font-size:29px}.rpage h1{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.accordion-arrow{transition:none}}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand"><span class="dot"></span> Andrés Romero</div>
-      <nav aria-label="primary">
-        <a href="#interests">Interests</a>
-        <a href="#studies">Studies</a>
-        <a href="#research">Research</a>
-        <a href="#work">Work Experience</a>
-        <a href="#intl-projects">Intl. Projects</a>
-        <a href="#rcoding">R Coding</a>
-        <a href="#contact-media">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="headshot">
-        <img src="assets/github.jpg" alt="Andrés Romero" loading="lazy" class="profile-pic" />
-      </div>
-
-      <div>
-        <h1>Andrés Romero</h1>
-        <p>Economist with emphasis in political economy, quantitative analysis, and impact evaluation of public policies and social programs. Experienced in economic consulting and policy analysis for international organizations and multinational companies, delivering rigorous evidence to support strategic decision-making across Latin America and the United Kingdom.</p>
-        <p>I specialise in impact evaluation using advanced econometric methods in political and social science, with a strong emphasis on causal inference and observational methods.</p>
-        <p>
-          <span class="fi fi-py" title="Asunción, Paraguay" style="margin-right:6px;"></span> Asunción, Paraguay →
-          <span class="fi fi-gb" title="United Kingdom" style="margin-left:6px;"></span> London, UK
-        </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#research">See Research</a>
-          <a class="btn btn-ghost" href="#work">Work Experience</a>
-          <a class="btn btn-ghost" href="#contact">Contact</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- AREAS OF INTEREST -->
-    <section id="interests">
-      <div class="section-kicker">Areas of Interest</div>
-      <h2>Research Interests</h2>
-      <p>Political Economy · Informal markets · Underground economy · Organized crime · Corruption · Circular economy · Latin America · MERCOSUR</p>
-    </section>
-
-    <!-- STUDIES -->
-    <section id="studies">
-      <div class="section-kicker">Education</div>
-      <h2>Studies</h2>
-      <div class="cards">
-        <article class="card grid-8">
-          <div class="title"><strong>MSc Political Science & Political Economy (Distinction)</strong> — London School of Economics and Political Science (LSE), England</div>
-          <ul class="list-clean">
-            <li>Courses: Quantitative Analysis for Political Science · Game Theory for Political Science · Political Economy: Current Issues · Behavioural Public Policy · Quantitative Text Analysis · Causal Inference for Observational & Experimental Studies.</li>
-          </ul>
-          <div style="margin-top:10px">
-            <span class="tag">DiD / Event Study / SCM</span>
-            <span class="tag">R / Stata</span>
-            <span class="tag">Impact Evaluation</span>
-          </div>
-        </article>
-        <article class="card grid-4">
-          <div class="title"><strong>Postgraduate Certificate in Project Management </strong> — San Ignacio del Loyola Post Graduate School, Paraguay</div>
-          <ul class="list-clean"><li>Specialization: PMI & Agile Approaches.</li></ul>
-        </article>
-        <article class="card grid-12">
-          <div class="title"><strong>BSc in Economics (Distinction) </strong> — National University of Asunción, Paraguay</div>
-          <ul class="list-clean">
-            <li>Distinguished Graduate.</li>
-            <li>Thesis: <em>Incidence of ACE 35 on Paraguay–Chile trade (1997–2021)</em>.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="research">
-      <div class="section-kicker">Selected Work</div>
-      <h2>Research</h2>
-
-      <div class="research-sub">
-        <div class="research-sub-title">Quantitative &amp; Causal Inference</div>
-        <div class="research-cols">
-
-          <article class="card">
-            <div class="title"><strong>Organised Crime, Criminal Violence, and State Capacity</strong></div>
-            <p>Evidence from Paraguay's frontier with Brazil.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/Abstract_Github.pdf" target="_blank" rel="noopener">Abstract</a> ·
-              <a class="inline" href="papers/infographics.pdf" target="_blank" rel="noopener">Infographics</a> ·
-              <a class="inline" href="papers/42433_GV499 (2).pdf" target="_blank" rel="noopener">Full Paper</a>
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="title"><strong>Prison Overcrowding &amp; Attack Risk</strong></div>
-            <p>Panel probability models relating prison strain to organised-crime–linked attacks in Brazil; results as odds ratios and AMEs.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/Overcrowded_Prison_Conditions.pdf" target="_blank" rel="noopener">Working Paper</a>
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="title"><strong>Causal Replication and Reappraisal of Téllez (2022)</strong></div>
-            <p>Reappraisal of <em>Land, Opportunism, and Displacement in Civil Wars</em> with modern DiD estimators and extended Colombian data (2007–2015).</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/Causal_Replication_Tellez_2022.pdf" target="_blank" rel="noopener">Full Paper (PDF)</a>
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="title"><strong>Incidence of ACE 35 on Paraguay–Chile Trade (1997–2021)</strong></div>
-            <p>Evaluation of a trade agreement using the Gravity Model of International Trade.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/ri70artRomeroCabral.pdf" target="_blank" rel="noopener">Full Paper (ES)</a> ·
-             
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="title"><strong>The Impact of LGBT Civil Union Legislation on Right-Wing Populist Support in Europe</strong></div>
-            <p>Political economy of populism — Difference-in-Differences.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/LGBTEurope.pdf" rel="noopener">Full Paper</a>
-            </p>
-          </article>
-
-            <article class="card">
-            <div class="title"><strong>Elecciones Municipales- Asuncion: ¿qué dicen las propuestas de los candidatos a intendente y cómo se distribuye la cobertura de prensa </strong></div>
-            <p> Text Analysis — Elecciones Municipales - Polarizacion de medios.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/Elecciones_municipales__Asuncion___text_analysis_y_cobertura_de_medios_.pdf" rel="noopener">Full article</a>
-            </p>
-          </article>
-
-        </div>
-      </div>
-
-      <div class="research-sub">
-        <div class="research-sub-title">Game Theory</div>
-        <div class="research-cols">
-
-          <article class="card">
-            <div class="title"><strong>Institutions &amp; Organized Crime: A Simple Game-Theoretic Model</strong></div>
-            <p>Static 2×2 and a signalling extension linking state capacity, deterrence, and criminal confrontation. I derive best responses, pure/mixed equilibria, and comparative statics with testable implications.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/Game_Theory_Project.pdf" target="_blank" rel="noopener">Working Paper</a>
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="title"><strong>Why Paraguay Recognizes Taiwan (and Not China)</strong></div>
-            <p>A sequential game-theoretic model of recognition choices under relational status, targeted rents, and PRC material packages.</p>
-            <p class="list-clean">
-              <a class="inline" href="papers/Paraguay___Taiwan_Vs_China (1).pdf" target="_blank" rel="noopener">Full Paper (ES)</a> ·
-              <a class="inline" href="papers/Paraguay_Taiwan_China___ENG_.pdf" target="_blank" rel="noopener">Full Paper (EN)</a>
-            </p>
-          </article>
-
-        </div>
-      </div>
-
-    </section>
-
-    <!-- WORK EXPERIENCE -->
-    <section id="work">
-      <div class="section-kicker">Career</div>
-      <h2>Work Experience</h2>
-
-      <ul class="work-list">
-
-        <li class="work-item">
-          <div class="work-date">Apr. 2026 – Present</div>
-          <div class="work-body">
-            <strong>Evaluation Officer</strong>
-            <div class="work-org">The Policy Institute (EDIT) · King's College London · London, UK</div>
-            <p>Supports the design and delivery of impact evaluations across education, employment, and social policy programmes, using experimental and quasi-experimental methods. Works with government departments, public bodies, and charities to generate rigorous, policy-relevant insights.</p>
-            <div class="work-tags"><span class="tag">RCTs</span><span class="tag">Quasi-experimental</span><span class="tag">Impact Evaluation</span></div>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">Jun. 2025 – Present</div>
-          <div class="work-body">
-            <strong>Economic &amp; Policy Advisor | Consultant</strong>
-            <div class="work-org">Freelance / Autónomo</div>
-            <p>Policy briefings on food price dynamics, market concentration, and prison overcrowding. Economic research on inequality and institutional capacity, informing cross-party committees.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">Jan. – Apr. 2026</div>
-          <div class="work-body">
-            <strong>Research Associate</strong>
-            <div class="work-org">The Policy Institute (EDIT) · King's College London · London, UK</div>
-            <p>Supported analysis and evaluation of public policies and social programmes using rigorous quantitative methods, with strong focus on impact evaluation and experimental designs including RCTs.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">Jan. – Feb. 2026</div>
-          <div class="work-body">
-            <strong>Research Assistant</strong>
-            <div class="work-org">King's College London — Dept. of Political Economy · Hybrid</div>
-            <p>Project: <em>The Impact of Climate Change on the Mental and Physical Health of Workers in the UK</em>. Cleaned and harmonised large-scale datasets including high-resolution (1 km grid) climatic shock data from the UK Met Office, integrated with UK administrative geographies (LSOA, MSOA, LAD). Produced data visualisations and geographic figures.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">2024 – 2025</div>
-          <div class="work-body">
-            <strong>Research Assistant (Part-time)</strong>
-            <div class="work-org">Gabriela Villalba · University of Sussex, Brighton</div>
-            <p>Project: <em>The Impact of the Mandatory High Quality Evaluation Policy on the Selection of Students into the Teaching Profession: Evidence from Colombia</em>. Data collection and economic analysis; scripts in Stata and R.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">2023 – 2024</div>
-          <div class="work-body">
-            <strong>Economic Consultant</strong>
-            <div class="work-org">Mentu Consulting · Asunción, Paraguay</div>
-            <p>Led consultancy projects on financial evaluation of transactions in the medical and pharmaceutical sectors. Economic and political conjuncture analysis for international organizations and multinationals.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">2022 – 2023</div>
-          <div class="work-body">
-            <strong>Economic Analyst — Unit of Economics &amp; Public Policies</strong>
-            <div class="work-org">Mentu Consulting · Asunción, Paraguay</div>
-            <p>Monthly and quarterly macroeconomic and sectoral reports for financial institutions. Impact assessments and project evaluations for social projects in rural communities in Paraguay.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">2021 – 2022</div>
-          <div class="work-body">
-            <strong>Assistant — Unit of Economics &amp; Public Policies</strong>
-            <div class="work-org">Mentu Consulting · Asunción, Paraguay</div>
-            <p>Authored 400+ concise reports on global economic trends for five sectors. Monitored international commodity markets (soybean, corn, wheat, oil, gas). Managed databases and economic forecasts for public policy evaluations.</p>
-            <div class="work-tags">
-              <span class="tag">UNDP</span><span class="tag">IDB</span><span class="tag">UNEP</span><span class="tag">WWF</span><span class="tag">USAID</span><span class="tag">FLAR</span>
-            </div>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date">2019 – 2021</div>
-          <div class="work-body">
-            <strong>President, Economics Club</strong>
-            <div class="work-org">National University of Asunción</div>
-            <p>Founded and led the club; organized lectures, seminars, and a training course.</p>
-          </div>
-        </li>
-
-      </ul>
-
-
-    </section>
-
-    <!-- ═══ INTERNATIONAL ORGANISATIONS & PROJECTS ═══ -->
-    <section id="intl-projects">
-      <div class="section-kicker">Development Work</div>
-      <h2>International Organisations &amp; Projects</h2>
-      <p style="color:var(--muted);margin-bottom:28px;font-size:.92rem;">Selected consulting and advisory projects I contributed to.</p>
-
-      <ul class="work-list">
-
-        <li class="work-item">
-          <div class="work-date"><span class="org-badge">IDB</span></div>
-          <div class="work-body">
-            <strong>Circular Economy Promotion Project | Moises Bertoni Foundation </strong>
-            <div class="work-org">Inter-American Development Bank</div>
-            <p>Developed sustainability strategies and policy recommendations for circular economy promotion across Paraguay.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date"><span class="org-badge">FIIAPP</span></div>
-          <div class="work-body">
-            <strong>Sustainable Municipal Development Plans</strong>
-            <div class="work-org">International and Ibero-American Foundation for Administration and Public Policies</div>
-            <p>Designed policy frameworks and implementation roadmaps for sustainable municipal development.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date"><span class="org-badge">UNDP</span></div>
-          <div class="work-body">
-            <strong>Participatory Governance Processes</strong>
-            <div class="work-org">United Nations Development Programme</div>
-            <p>Supported municipal innovation projects through participatory governance design and stakeholder engagement.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date"><span class="org-badge">UNDP · UNEP</span></div>
-          <div class="work-body">
-            <strong>Paraguay + Verde Initiative</strong>
-            <div class="work-org">United Nations Development Programme &amp; UN Environment Programme</div>
-            <p>Contributed to biodiversity and sustainable development policy analysis supporting the country's environmental agenda.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date"><span class="org-badge">WWF · USAID</span></div>
-          <div class="work-body">
-            <strong>Sustainable Production Ideas Hackathon</strong>
-            <div class="work-org">World Wildlife Fund &amp; U.S. Agency for International Development</div>
-            <p>Provided advisory support for a regional hackathon promoting sustainable production and innovation.</p>
-          </div>
-        </li>
-
-        <li class="work-item">
-          <div class="work-date"><span class="org-badge">FLAR</span></div>
-          <div class="work-body">
-            <strong>Macroeconomic &amp; Sectoral Reports</strong>
-            <div class="work-org">Latin American Reserve Fund</div>
-            <p>Produced regular macroeconomic and sectoral analysis reports to inform regional monetary and fiscal policy decisions.</p>
-          </div>
-        </li>
-
-      </ul>
-    </section>
-
-    <!-- TECH STACK -->
-    <section id="techstack">
-      <div class="section-kicker">Tools</div>
-      <h2>Tech Stack</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <span class="tag">R (tidyverse · fixest · did · did2s · ggplot2)</span>
-        <span class="tag">Stata (reghdfe · csdid)</span>
-        <span class="tag">LaTeX · Quarto · Markdown · Git</span>
-        <span class="tag">Microsoft Office</span>
-        <span class="tag" style="opacity:.6">Python (pandas — in training)</span>
-      </div>
-    </section>
-
-    <!-- R CODING — FULL VERSION -->
-    <section id="rcoding">
-      <div class="section-kicker">Templates &amp; Scripts</div>
-      <h2>R Coding</h2>
-      <p style="color:var(--muted);margin-bottom:24px;font-size:.92rem;">Reusable scripts from my research workflow — click a topic to expand. Based on GV481 · MY457 · MY459 (LSE 2024/25).</p>
+<header><div class="wrap nav">
+<a class="brand" href="index.html">Andrés Romero</a>
+<nav aria-label="primary">
+<a href="index.html#research">Research</a>
+<a href="index.html#work">Experience</a>
+<a href="index.html#studies">Studies</a>
+<a href="r-code.html" aria-current="page">R Coding</a>
+<a href="index.html#contact-media">Contact</a>
+</nav></div></header>
+<main class="wrap rpage">
+      <h1>R Coding</h1>
+      <p class="note">Reusable scripts from my research workflow — click a topic to expand. Based on GV481 · MY457 · MY459 (LSE 2024/25).</p>
 
       <!-- ═══ 1. SETUP ═══ -->
       <div class="accordion">
@@ -527,7 +120,7 @@
         </button>
         <div class="accordion-body">
           <div class="rcode-card">
-            <div class="rcode-desc" style="padding:10px 0 0">Auto-install &amp; load packages, set seed.</div>
+            <div class="rcode-desc">Auto-install &amp; load packages, set seed.</div>
             <pre class="rcode"><span class="tk-var">package_check</span> <span class="tk-op">&lt;-</span> <span class="tk-kw">function</span>(need = <span class="tk-fn">c</span>()) {
   have <span class="tk-op">&lt;-</span> need <span class="tk-op">%in%</span> <span class="tk-fn">rownames</span>(<span class="tk-fn">installed.packages</span>())
   <span class="tk-kw">if</span> (<span class="tk-fn">any</span>(!have)) <span class="tk-fn">install.packages</span>(need[!have])
@@ -729,69 +322,11 @@ stm_mod <span class="tk-op">&lt;-</span> <span class="tk-fn">stm</span>(
         </div>
       </div>
 
-    </section>
-
-    <!-- AWARDS -->
-    <section id="awards">
-      <div class="section-kicker">Recognition</div>
-      <h2>Awards &amp; Accomplishments</h2>
-      <div class="cards">
-        <article class="card grid-12">
-          <ul class="list-clean">
-            <li><strong>Invited speaker</strong> at the <strong>United Nations ECOSOC Partnership Forum 2024</strong>, "Circular Economy for SDGs".</li>
-            <li><strong>Presenter</strong> at XV Young Researchers Conference (UNA), 2021 — <em>Analysis of the Evolution of Paraguay's Foreign Trade with Mercosur (1991–2020)</em>.</li>
-            <li><strong>Elected participant</strong> of the MIT Lebanon Challenge Hackathon, 2020.</li>
-            <li><strong>Founding member</strong> of the Economic Club, UNA, 2019.</li>
-            <li><strong>Municipal Youth Award</strong> — Academic Merits, 2018.</li>
-            <li><strong>Municipal Youth Award</strong> — Civic Merits, 2016.</li>
-            <li><strong>Most Comprehensive Student</strong>, International College, 2016.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACT + PRESS & MEDIA -->
-    <section id="contact-media" style="padding:32px 0;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
-
-        <div>
-          <div class="section-kicker">Get in touch</div>
-          <h2>Contact</h2>
-          <p>Email: <a class="inline" href="mailto:andres.romero_acosta@kcl.ac.uk">andres.romero_acosta@kcl.ac.uk</a></p>
-          <p>LinkedIn: <a class="inline" href="https://www.linkedin.com/in/andresromero998/">linkedin.com/in/andresromero998</a></p>
-          <p>Institutional Page: <a class="inline" href="https://www.kcl.ac.uk/people/andres-romero">https://www.kcl.ac.uk/people/andres-romero</a></p>
-        </div>
-
-        <div>
-          <div class="section-kicker">Visibility</div>
-          <h2>Press &amp; Media Mentions</h2>
-          <ul class="list-clean">
-            <li><a class="inline" href="https://5dias.com.py/article/el-mayor-atributo-no-es-solo-el-conocimiento-adquirido-sino-la-conviccin-de-retribuir-al-pas" target="_blank">Las instituciones son la verdadera infraestructura del desarrollo en economías como Paraguay</a></li>
-            <li><a class="inline" href="https://www.instagram.com/p/DOJ1u5KDI6U/" target="_blank">"El mayor atributo no es solo el conocimiento adquirido, sino la convicción de retribuir al país"</a></li>
-            <li><a class="inline" href="https://www.asuncion.gov.py/cultura-turismo/premio-municipal-la-juventud-2018-diferentes-categorias-fue-entregado-teatro-municipal-asuncion" target="_blank">Premio Municipal de la Juventud 2018 — Asunción Gov</a></li>
-            <li><a class="inline" href="https://www.asuncion.gov.py/intendencia/entregaron-el-premio-municipal-de-la-juventud-de-asuncion-edicion-2016" target="_blank">Premio Municipal de la Juventud 2016 — Asunción Gov</a></li>
-            <li><a class="inline" href="https://www.schoenstatt.org/es/tag/andres-romero/" target="_blank">Entrevista en Schoenstatt.org</a></li>
-            <li><a class="inline" href="https://infonegocios.com.py/nota-principal/inversion-extranjera-directa-regional-alcanza-maximo-historico-paraguay-marca-hito-en-recepcion-de-capital" target="_blank">Artículo sobre Inversión Extranjera — InfoNegocios</a></li>
-            <li><a class="inline" href="https://infonegocios.com.py/nota-principal/buena-senal-crecen-inversiones-aprobadas-bajo-ley-60-90-las-de-origen-extranjero-subieron-28" target="_blank">Artículo sobre Inversiones Extranjeras Ley 60/90 — InfoNegocios</a></li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>© <span id="y"></span> Andrés Romero — Built with a single HTML file</span>
-    </footer>
-  </main>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-    function toggleAcc(btn) {
-      const body = btn.nextElementSibling;
-      const open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', !open);
-      body.classList.toggle('open', !open);
-    }
-  </script>
+    </main>
+<footer><div class="wrap">© <span id="y"></span> Andrés Romero</div></footer>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+function toggleAcc(b){const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.nextElementSibling.classList.toggle('open',!o);}
+</script>
 </body>
 </html>
