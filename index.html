@@ -36,11 +36,9 @@ h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.025em;line-height:1;margin-bo
 .btn{font-weight:600;padding:10px 0}
 .btn-primary{background:var(--blue);color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px}
 .btn-primary:hover{background:var(--ink)}
-.path{background:var(--wash);padding:30px 0 22px}
-.path svg{display:block;width:100%;height:auto;font-family:var(--sans)}
 section{padding:60px 0 0}
 h2{font-size:34px;letter-spacing:-.015em;margin-bottom:22px}
-#interests{padding-top:44px}
+#interests{background:var(--wash);padding:30px 0}
 #interests h2{font-size:22px;margin:0}
 #interests .wrap,.split{display:grid;grid-template-columns:220px 1fr;gap:12px 40px}
 #interests p{font:400 19px/1.5 var(--serif)}
@@ -70,7 +68,12 @@ h2{font-size:34px;letter-spacing:-.015em;margin-bottom:22px}
 .contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 64px}
 .contact h2{font-size:28px}.contact p{margin-bottom:10px;overflow-wrap:anywhere}
 footer{padding:22px 0;color:var(--muted);font-size:14px}
-/* R code page */
+/* Blog */
+.blog{padding-top:56px;padding-bottom:72px;min-height:70vh}.blog h1{font-size:52px;margin-bottom:34px}
+.post{max-width:720px;padding-bottom:44px}.post+.post{border-top:1px solid var(--line);padding-top:44px}
+.post time{color:var(--muted);font-size:15px}.post h2{font-size:30px;margin:6px 0 18px}
+.post p{font:400 19px/1.6 var(--serif);margin-bottom:16px}.post .more{font:600 16px var(--sans);margin-top:24px}
+/* R code */
 .rpage{padding-top:56px;padding-bottom:72px}.rpage h1{font-size:52px;margin-bottom:16px}.rpage .note{margin-bottom:28px}
 .accordion{border-top:1px solid var(--line)}.accordion:last-child{border-bottom:1px solid var(--line)}
 .accordion-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 0;color:var(--ink);font:600 20px/1.3 var(--serif);text-align:left;cursor:pointer}
@@ -88,12 +91,11 @@ pre.rcode{margin:0;padding:18px 20px;overflow-x:auto;background:var(--wash);bord
 .tk-kw{color:#a3212c}.tk-fn{color:#1d4699}.tk-str{color:#1c6546}.tk-num{color:#8a4b00}.tk-cmt{color:#5b667a;font-style:italic}.tk-pkg{color:#6b3fa0}
 @media(max-width:760px){
  .wrap{padding:0 20px}html{scroll-padding-top:104px}
- .nav{padding-top:10px;padding-bottom:6px}nav{width:100%;justify-content:space-between;gap:10px}nav a{font-size:14px}
+ .nav{padding-top:10px;padding-bottom:6px}nav{width:100%;justify-content:space-between;flex-wrap:wrap;gap:0 6px}nav a{font-size:13px}
  .hero{display:flex;flex-direction:column-reverse;gap:24px;padding-top:30px;padding-bottom:36px}.portrait{width:132px}
- .path{display:none}#interests{background:var(--wash);padding:26px 0}
  #interests .wrap,.split,.paper,.work-item,.contact .wrap{grid-template-columns:1fr}
  .paper{grid-template-rows:none}.paper .links{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;gap:4px 20px;margin-top:6px}
- .paper.lead h4{font-size:23px}h2{font-size:29px}.rpage h1{font-size:42px}
+ .paper.lead h4{font-size:23px}h2{font-size:29px}.rpage h1{font-size:42px}.blog{padding:34px 20px 56px}.blog h1{font-size:42px;margin-bottom:22px}.post h2{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.accordion-arrow{transition:none}}
 </style>
@@ -106,6 +108,7 @@ pre.rcode{margin:0;padding:18px 20px;overflow-x:auto;background:var(--wash);bord
 <a href="#work">Experience</a>
 <a href="#studies">Studies</a>
 <a href="#rcoding">R Coding</a>
+<a href="#blog">Blog</a>
 <a href="#contact-media">Contact</a>
 </nav></div></header>
 <main id="top">
@@ -123,15 +126,6 @@ pre.rcode{margin:0;padding:18px 20px;overflow-x:auto;background:var(--wash);bord
         </div>
       </div>
 <img class="portrait" src="Andres%203.jpg" alt="Andrés Romero" width="260" height="260"></div>
-<div class="path"><div class="wrap"><svg viewBox="0 0 1024 240" role="img" aria-label="Career timeline, 2019 to present. Asunción: Economics Club 2019 to 2021, Mentu Consulting 2021 to 2024. From 2024, UK: LSE, University of Sussex, freelance advisor, King's College London.">
-<text x="22" y="24" font-family="STIX Two Text,Georgia,serif" font-size="24" font-weight="600" fill="#c5303a">Asunción, Paraguay</text>
-<text x="714" y="24" font-family="STIX Two Text,Georgia,serif" font-size="24" font-weight="600" fill="#1d4699">London, UK</text>
-<path d="M700 4V206" stroke="#14213d" stroke-width="1.5" stroke-dasharray="5 5"/>
-<rect x="82" y="76" width="236" height="12" rx="2" fill="#c5303a"/><text x="82" y="68" font-size="14" font-weight="500" fill="#14213d">Economics Club</text><rect x="322" y="76" width="116" height="12" rx="2" fill="#c5303a"/><text x="322" y="68" font-size="14" font-weight="500" fill="#14213d">Mentu Consulting</text><rect x="442" y="76" width="116" height="12" rx="2" fill="#c5303a"/><rect x="562" y="76" width="130" height="12" rx="2" fill="#c5303a"/>
-<g transform="translate(5)"><rect x="702" y="76" width="116" height="12" rx="2" fill="#1d4699"/><text x="702" y="68" font-size="14" font-weight="500" fill="#14213d">University of Sussex</text><rect x="702" y="122" width="116" height="12" rx="2" fill="#1d4699"/><text x="702" y="114" font-size="14" font-weight="500" fill="#14213d">LSE</text></g>
-<rect x="862" y="76" width="116" height="12" rx="2" fill="#1d4699"/><text x="862" y="68" font-size="14" font-weight="500" fill="#14213d">King’s College London</text><rect x="792" y="168" width="186" height="12" rx="2" fill="#1d4699"/><text x="792" y="160" font-size="14" font-weight="500" fill="#14213d">Freelance advisor</text>
-<path d="M20 206H980" stroke="#14213d"/>
-<path d="M20 206v6" stroke="#14213d"/><text x="20" y="231" font-size="14" fill="#536078" text-anchor="start">2019</text><path d="M140 206v6" stroke="#14213d"/><text x="140" y="231" font-size="14" fill="#536078" text-anchor="middle">2020</text><path d="M260 206v6" stroke="#14213d"/><text x="260" y="231" font-size="14" fill="#536078" text-anchor="middle">2021</text><path d="M380 206v6" stroke="#14213d"/><text x="380" y="231" font-size="14" fill="#536078" text-anchor="middle">2022</text><path d="M500 206v6" stroke="#14213d"/><text x="500" y="231" font-size="14" fill="#536078" text-anchor="middle">2023</text><path d="M620 206v6" stroke="#14213d"/><text x="620" y="231" font-size="14" fill="#536078" text-anchor="middle">2024</text><path d="M740 206v6" stroke="#14213d"/><text x="740" y="231" font-size="14" fill="#536078" text-anchor="middle">2025</text><path d="M860 206v6" stroke="#14213d"/><text x="860" y="231" font-size="14" fill="#536078" text-anchor="middle">2026</text><text x="980" y="231" font-size="14" fill="#536078" text-anchor="middle">Present</text></svg></div></div>
 <section id="interests"><div class="wrap">
       <h2>Research Interests</h2>
       <p>Political Economy · Informal markets · Underground economy · Organized crime · Corruption · Circular economy · Latin America · MERCOSUR</p>
@@ -184,14 +178,6 @@ pre.rcode{margin:0;padding:18px 20px;overflow-x:auto;background:var(--wash);bord
             <p>Political economy of populism — Difference-in-Differences.</p>
             <p class="links">
               <a class="inline" href="papers/LGBTEurope.pdf" rel="noopener">Full Paper</a>
-            </p>
-          </article>
-
-            <article class="paper">
-            <h4>Elecciones Municipales- Asuncion: ¿qué dicen las propuestas de los candidatos a intendente y cómo se distribuye la cobertura de prensa</h4>
-            <p> Text Analysis — Elecciones Municipales - Polarizacion de medios.</p>
-            <p class="links">
-              <a class="inline" href="papers/Elecciones_municipales__Asuncion___text_analysis_y_cobertura_de_medios_.pdf" rel="noopener">Full article</a>
             </p>
           </article>
 
@@ -678,10 +664,31 @@ stm_mod <span class="tk-op">&lt;-</span> <span class="tk-fn">stm</span>(
 
       </div></section>
 </main>
+
+<!-- BLOG: para agregar otra entrada, copia un bloque <article class="post">...</article> y pegalo arriba del primero -->
+<main id="blog" class="wrap blog" hidden>
+<h1>Blog</h1>
+<article class="post" lang="es">
+<time datetime="2026-10-05">5 de octubre de 2026</time>
+<h2>Elecciones municipales en Asunción: ¿qué dicen las propuestas de los candidatos a intendente y cómo se distribuye la cobertura de prensa?</h2>
+<p>Hoy se celebraron las elecciones municipales en Paraguay: un día clave para la democracia y, también, una oportunidad particularmente interesante para economistas, politólogos y cualquiera a quien le fascine la economía política.</p>
+<p>Más allá de los resultados, una elección permite poner a prueba teorías, analizar patrones y observar cómo se comportan los actores políticos, los candidatos y los votantes en un contexto real.</p>
+<p>Por obvios motivos (estoy fuera del país) no pude ejercer mi voto hoy. Pero sí me genera mucha curiosidad pensar qué patrones podemos encontrar en estas elecciones y qué nos pueden decir sobre el comportamiento político.</p>
+<p class="more"><a href="papers/Elecciones_municipales__Asuncion___text_analysis_y_cobertura_de_medios_.pdf" target="_blank" rel="noopener">Leer el artículo completo (PDF)</a></p>
+</article>
+</main>
 <footer><div class="wrap">© <span id="y"></span> Andrés Romero</div></footer>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 function toggleAcc(b){const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.nextElementSibling.classList.toggle('open',!o);}
+function showPage(){
+  const b=location.hash==='#blog';
+  document.getElementById('blog').hidden=!b;document.getElementById('top').hidden=b;
+  document.querySelector('nav a[href="#blog"]').toggleAttribute('aria-current',b);
+  const t=document.getElementById(location.hash.slice(1));
+  if(b||!t||t.id==='top')window.scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',showPage);if(location.hash)showPage();
 </script>
 </body>
 </html>
